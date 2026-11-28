@@ -33,8 +33,8 @@ export class PostFormComponent implements OnInit {
 
   postsForm(){
     this.postForm=new FormGroup({
-      title:new FormControl(null,Validators.required),
-      body:new FormControl(null,Validators.required),
+      title:new FormControl(null,[Validators.required,Validators.minLength(3)]),
+      body:new FormControl(null,[Validators.required,Validators.minLength(5)]),
       userId:new FormControl(5,Validators.required)
     })
   }
@@ -47,7 +47,7 @@ export class PostFormComponent implements OnInit {
       this._pservice.createPost(post)
         .subscribe({
           next:res=>{
-            post.id=res.name
+            post.id=res.data._id
             this._matDialogRef.close(post)
           }
         })

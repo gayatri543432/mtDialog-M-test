@@ -36,6 +36,7 @@ export class PostCardComponent implements OnInit {
 
   onRemove(){
     let config=new MatDialogConfig()
+    console.log(this.posts.id)
     config.data=`Are you Sure you Want to remove Post with ID ${this.posts.id}`
     config.width='500px'
     config.disableClose=true

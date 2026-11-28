@@ -4,3 +4,4 @@ export interface Ipost{
     userId:string,
     id:string
 }
+

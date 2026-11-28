@@ -10,12 +10,22 @@
         <strong class="text-danger" *ngIf="postForm.get('title')?.touched && postForm.get('title')?.hasError('required')">
             Title is required field.
         </strong>
+
+        <strong class="text-danger"
+            *ngIf="postForm.get('title')?.touched && postForm.get('title')?.hasError('minlength')">
+            Title must be at least 3 characters.
+            </strong>
     </div>
     <div class="form-group">
         <label for="body">Body*</label>
         <textarea rows="4" formControlName="body" class='form-control'></textarea>
         <strong class="text-danger" *ngIf="postForm.get('body')?.touched && postForm.get('body')?.hasError('required')">
             Body is required field.
+        </strong>
+
+        <strong class="text-danger"
+        *ngIf="postForm.get('body')?.touched && postForm.get('body')?.hasError('minlength')">
+        Body must be at least 5 characters.
         </strong>
     </div>
     <div class="form-group">
