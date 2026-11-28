@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SppinerServiceService } from './services/sppiner-service.service';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,6 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'mtDialog-M-test';
+  private _sService=inject(SppinerServiceService)
+  isLoader=this._sService.isloader$
 }
