@@ -12,9 +12,14 @@
         </button></h1>
     </div>
     <div class="col-md-6 offset-3">
-        <app-post-card *ngFor="let post of postArr"
-        [posts]="post" 
-        (emitremove)="onDelete($event)"
-        ></app-post-card>
+        <ng-container *ngIf="postArr.length>0 ; else noData">
+            <app-post-card *ngFor="let post of postArr"
+            [posts]="post" 
+            (emitremove)="onDelete($event)"
+            ></app-post-card>
+        </ng-container>
+        <ng-template #noData>
+            <p class="alert alert-info">No POST!!</p>
+        </ng-template>
     </div>
 </div>
